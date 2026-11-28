@@ -1,0 +1,42 @@
+{% extends "tracker/base.html" %}
+
+{% block title %}Endometriosis &amp; PCOS | CycleCare{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h1>Menstrual Conditions</h1>
+    <p class="muted">Symptoms can overlap and vary from person to person. Only a qualified healthcare professional can assess or diagnose a condition.</p>
+    <div class="condition-grid">
+      <article class="condition-card">
+        <h2>Endometriosis</h2>
+        <p>Tissue similar to the lining of the uterus grows outside it. It may be associated with pelvic pain, painful periods, pain during sex, or bowel and bladder symptoms.</p>
+      </article>
+      <article class="condition-card">
+        <h2>PCOS</h2>
+        <p>Polycystic ovary syndrome can affect ovulation and hormone levels. Some people experience irregular periods, acne, or increased facial or body hair.</p>
+      </article>
+      <article class="condition-card">
+        <h2>Adenomyosis</h2>
+        <p>Tissue similar to the uterine lining grows into the muscular wall of the uterus. It can be associated with heavy bleeding and painful cramping.</p>
+      </article>
+      <article class="condition-card">
+        <h2>Uterine fibroids</h2>
+        <p>Fibroids are growths in or around the uterus. Some cause no symptoms; others may contribute to heavy or prolonged bleeding, pelvic pressure, or pain.</p>
+      </article>
+      <article class="condition-card">
+        <h2>Painful periods</h2>
+        <p>Cramping is common, but severe, new, or worsening pain is worth discussing with a clinician, especially when it interferes with daily activities.</p>
+      </article>
+      <article class="condition-card">
+        <h2>PMS and PMDD</h2>
+        <p>Premenstrual symptoms can include physical or emotional changes. PMDD is a more severe pattern that can significantly affect mood and everyday life.</p>
+      </article>
+      <article class="condition-card">
+        <h2>Irregular or absent periods</h2>
+        <p>Cycle timing can vary for many reasons, including age, stress, health changes, or pregnancy. Ongoing changes or missed periods may need medical evaluation.</p>
+      </article>
+    </div>
+    <p class="muted">Seek urgent medical help for very heavy bleeding, fainting, sudden severe pain, or symptoms that feel like an emergency. This page is educational, not a diagnosis.</p>
+    <a class="button-link" href="{% url 'tracker' %}">Open the cycle tracker</a>
+  </section>
+{% endblock %}

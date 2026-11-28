@@ -1,0 +1,122 @@
+{% extends "tracker/base.html" %}
+
+{% block title %}CycleCare Tracker{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h1>CycleCare Period &amp; Wellness Tracker</h1>
+    <div id="app-root" data-csrf="{{ csrf_token }}">
+        <section id="auth-panel">
+          <h2>Sign in</h2>
+          <form id="login-form">
+            <label>Email <input name="email" type="email" autocomplete="email" required /></label>
+            <label>Password <input name="password" type="password" autocomplete="current-password" required /></label>
+            <button type="submit">Sign in</button>
+          </form>
+          <button id="show-register" type="button" class="secondary-button">Create an account</button>
+          <form id="register-form" hidden>
+            <label>Name <input name="name" autocomplete="name" required minlength="2" /></label>
+            <label>Email <input name="email" type="email" autocomplete="email" required /></label>
+            <label>Password <input name="password" type="password" autocomplete="new-password" required minlength="8" /></label>
+            <label>Usual cycle length (days) <input name="baselineCycleLength" type="number" min="18" max="60" value="28" required /></label>
+            <label>Usual period length (days) <input name="baselinePeriodLength" type="number" min="1" max="14" value="5" required /></label>
+            <button type="submit">Create account</button>
+            <button id="show-login" type="button" class="secondary-button">Back to sign in</button>
+          </form>
+          <p id="auth-message" class="form-message" role="alert"></p>
+        </section>
+
+        <section id="dashboard-panel" hidden>
+          <div class="dashboard-heading">
+            <h2 id="welcome"></h2>
+            <button id="logout-button" type="button" class="secondary-button">Sign out</button>
+          </div>
+          <p id="summary"></p>
+          <section aria-labelledby="cycle-dates-heading">
+            <h3 id="cycle-dates-heading">Cycle at a glance</h3>
+            <div class="cycle-date-grid">
+              <article class="cycle-date-card">
+                <span class="cycle-date-icon" aria-hidden="true">🩸</span>
+                <p class="cycle-date-label">Last period</p>
+                <p id="last-period-date" class="cycle-date-value">No period logged</p>
+              </article>
+              <article class="cycle-date-card">
+                <span class="cycle-date-icon" aria-hidden="true">🌼</span>
+                <p class="cycle-date-label">Ovulation estimate</p>
+                <p id="ovulation-date" class="cycle-date-value">Log a period to see an estimate</p>
+              </article>
+              <article class="cycle-date-card">
+                <span class="cycle-date-icon" aria-hidden="true">📅</span>
+                <p class="cycle-date-label">Next period</p>
+                <p id="next-period-date" class="cycle-date-value">Log a period to see a prediction</p>
+              </article>
+            </div>
+            <p class="muted">Ovulation and period dates are estimates based on logged cycles. They can vary and should not be used as birth control.</p>
+          </section>
+          <ul id="insights"></ul>
+          <p id="dashboard-message" class="form-message" role="status"></p>
+
+          <div class="form-grid">
+            <form id="period-form" class="tracker-form">
+              <h3>Log a period</h3>
+              <label>Start date <input name="startDate" type="date" required /></label>
+              <label>End date (optional) <input name="endDate" type="date" /></label>
+              <label>Flow
+                <select name="flowIntensity">
+                  <option value="light">Light</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="heavy">Heavy</option>
+                </select>
+              </label>
+              <label>Notes <input name="notes" maxlength="400" /></label>
+              <button type="submit">Save period</button>
+            </form>
+
+            <form id="symptom-form" class="tracker-form">
+              <h3>Log symptoms</h3>
+              <label>Date <input name="logDate" type="date" required /></label>
+              <label>Flow
+                <select name="flowLevel">
+                  <option value="none">None</option>
+                  <option value="spotting">Spotting</option>
+                  <option value="light">Light</option>
+                  <option value="medium">Medium</option>
+                  <option value="heavy">Heavy</option>
+                </select>
+              </label>
+              <label>Pain (1–5) <input name="painLevel" type="number" min="1" max="5" value="1" required /></label>
+              <label>Energy (1–5) <input name="energyLevel" type="number" min="1" max="5" value="3" required /></label>
+              <label>Mood <input name="mood" maxlength="40" value="Calm" /></label>
+              <fieldset class="symptom-options">
+                <legend>Choose symptoms</legend>
+                <label><input type="checkbox" name="symptoms" value="Cramps" /> 😣 Cramps</label>
+                <label><input type="checkbox" name="symptoms" value="Headache" /> 🤕 Headache</label>
+                <label><input type="checkbox" name="symptoms" value="Bloating" /> 🎈 Bloating</label>
+                <label><input type="checkbox" name="symptoms" value="Fatigue" /> 😴 Fatigue</label>
+                <label><input type="checkbox" name="symptoms" value="Nausea" /> 🤢 Nausea</label>
+                <label><input type="checkbox" name="symptoms" value="Tender breasts" /> 🌸 Tender breasts</label>
+                <label><input type="checkbox" name="symptoms" value="Acne" /> 🫧 Acne</label>
+                <label><input type="checkbox" name="symptoms" value="Cravings" /> 🍫 Cravings</label>
+                <label><input type="checkbox" name="symptoms" value="Mood changes" /> 🎭 Mood changes</label>
+              </fieldset>
+              <label>Other symptoms (comma-separated) <input name="otherSymptoms" maxlength="200" /></label>
+              <label>Notes <input name="notes" maxlength="500" /></label>
+              <button type="submit">Save symptoms</button>
+            </form>
+          </div>
+
+          <h3>Period history</h3>
+          <ul id="period-list"></ul>
+          <h3>Symptom history</h3>
+          <ul id="symptom-list"></ul>
+          <p><a href="/api/reports/download/?format=csv">Download CSV</a> ·
+            <a href="/api/reports/download/?format=html">Download report</a></p>
+        </section>
+    </div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  {% load static %}
+  <script src="{% static 'tracker/app.js' %}?v=5"></script>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}CycleCare{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'tracker/styles.css' %}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="{% url 'tracker' %}">CycleCare</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="{% url 'tracker' %}" {% if active_page == "tracker" %}aria-current="page"{% endif %}>Tracker</a>
+        <a href="{% url 'endometriosis' %}" {% if active_page == "endometriosis" %}aria-current="page"{% endif %}>Endometriosis &amp; PCOS</a>
+        <a href="{% url 'nutrition' %}" {% if active_page == "nutrition" %}aria-current="page"{% endif %}>Nutrition</a>
+        {% if active_page == "tracker" %}
+          <a href="{% url 'api_download_report' %}?format=csv">Download CSV</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

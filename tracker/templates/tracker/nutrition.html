@@ -1,0 +1,36 @@
+{% extends "tracker/base.html" %}
+{% load static %}
+
+{% block title %}Nutrition &amp; Wellness | CycleCare{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h1>Healthy Foods &amp; Wellness Tips</h1>
+    <p class="muted">Explore balanced food ideas that can be part of a varied diet. Individual needs differ.</p>
+    <div class="food-grid">
+      <figure class="food-card">
+        <img src="{% static 'tracker/foods/lentil-bowl.jpg' %}" alt="Photograph of a lentil and vegetable bowl with fresh herbs" />
+        <figcaption>
+          <h2>Greens, lentils &amp; citrus</h2>
+          <p>Lentils and leafy greens provide iron. Pair plant-based iron with vitamin-C-rich foods such as citrus.</p>
+        </figcaption>
+      </figure>
+      <figure class="food-card">
+        <img class="tea-photo" src="{% static 'tracker/foods/ginger-tea.jpg' %}" alt="Photograph of lemon and ginger tea with honey" />
+        <figcaption>
+          <h2>Lemon &amp; ginger tea</h2>
+          <p>A warm drink and heating pad may feel soothing during cramps. Choose caffeine-free tea if that suits you.</p>
+        </figcaption>
+      </figure>
+      <figure class="food-card">
+        <img src="{% static 'tracker/foods/oatmeal-bowl.jpg' %}" alt="Photograph of banana oatmeal breakfast bowls with cacao nibs" />
+        <figcaption>
+          <h2>Oats &amp; fruit</h2>
+          <p>Oats and fruit provide fiber and can be enjoyed as part of regular meals and snacks.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="muted">Food and comfort measures are not treatments for menstrual conditions. Ask a healthcare professional about persistent or severe symptoms.</p>
+    <a class="button-link" href="{% url 'tracker' %}">Open the cycle tracker</a>
+  </section>
+{% endblock %}
